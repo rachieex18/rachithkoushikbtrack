@@ -99,22 +99,6 @@ header {
   border: 1px solid var(--border);
 }
 
-.settings-btn {
-  background: var(--faint);
-  border: 1px solid var(--border);
-  color: var(--muted);
-  padding: 10px;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.settings-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: translateY(-2px);
-}
-
 /* ── YEAR NAVIGATION ── */
 .year-navigation {
   margin-bottom: 32px;

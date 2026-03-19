@@ -1,6 +1,16 @@
 // ── CONFIGURATION & STATE ──
-const BTECH_START = new Date('2024-07-01'); // Graduation/Start benchmark
+const BTECH_START = new Date('2025-06-19'); // Adjusted to end 1st year in June 2026
 let currentYear = getYearNum(new Date());
+
+function getSemester(date) {
+  const d = new Date(date);
+  const msSinceStart = d - BTECH_START;
+  const monthsSinceStart = msSinceStart / (30.44 * 24 * 3600 * 1000);
+  const yearIdx = Math.floor(monthsSinceStart / 12);
+  const monthInYear = monthsSinceStart % 12;
+  const semIdx = monthInYear < 6 ? 1 : 2;
+  return { year: yearIdx + 1, sem: semIdx };
+}
 let filter = 'all';
 let logs = JSON.parse(localStorage.getItem('btrack_logs') || '[]');
 
@@ -71,11 +81,17 @@ function renderStats() {
   // Year Timeline Progress
   const { start, end } = yearRange(currentYear);
   const now = new Date();
-  const pct = Math.min(100, Math.max(0, Math.round(((now - start) / (end - start)) * 100)));
+  const pct = Math.min(100, Math.max(0, Math.floor(((now - start) / (end - start)) * 100)));
   
+  const currentStatus = getSemester(now);
   const progressBar = document.getElementById('yearProgressBar');
   progressBar.style.width = pct + '%';
-  document.getElementById('yearProgressLeft').textContent = `Tracking Year ${currentYear}`;
+  
+  const progressText = currentYear === currentStatus.year 
+    ? `Currently in Year ${currentStatus.year}, Semester ${currentStatus.sem}` 
+    : `Tracking Year ${currentYear}`;
+    
+  document.getElementById('yearProgressLeft').textContent = progressText;
   document.getElementById('yearProgressPct').textContent = `${pct}% of the year complete`;
 }
 
