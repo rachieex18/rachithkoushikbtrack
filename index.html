@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTrack — 4-Year Career Tracker</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="A comprehensive 4-year career and study tracker for long-term goal monitoring and daily logging.">
+    <meta name="keywords" content="career tracker, goal tracking, daily log, study tracker, productivity">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <img src="logo.png" alt="BTrack Logo" class="brand-logo">
+                B<span class="accent-text">Track</span>
+            </div>
+            <div class="header-right">
+                <div class="date-badge" id="headerDate"></div>
+                <button class="settings-btn" title="Settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <!-- YEAR SELECTOR -->
+            <section class="year-navigation">
+                <div class="year-tabs" id="yearTabs"></div>
+            </section>
+
+            <!-- STATS GRID -->
+            <section class="stats-grid">
+                <div class="stat-card" data-stat="total">
+                    <div class="stat-label">Total Hours</div>
+                    <div class="stat-value-group">
+                        <span class="stat-value accent" id="statTotal">0</span>
+                        <span class="stat-unit">hrs</span>
+                    </div>
+                    <div class="stat-sub" id="statTotalSub">Current year record</div>
+                </div>
+                <div class="stat-card" data-stat="days">
+                    <div class="stat-label">Days Logged</div>
+                    <div class="stat-value-group">
+                        <span class="stat-value" id="statDays">0</span>
+                        <span class="stat-unit">days</span>
+                    </div>
+                    <div class="stat-sub" id="statDaysSub">Active footprint</div>
+                </div>
+                <div class="stat-card" data-stat="goal">
+                    <div class="stat-label">Goal Velocity</div>
+                    <div class="stat-value-group">
+                        <span class="stat-value gold" id="statGoal">0%</span>
+                    </div>
+                    <div class="stat-sub">Targets achieved</div>
+                </div>
+                <div class="stat-card" data-stat="avg">
+                    <div class="stat-label">Daily Average</div>
+                    <div class="stat-value-group">
+                        <span class="stat-value" id="statAvg">0</span>
+                        <span class="stat-unit">h/d</span>
+                    </div>
+                    <div class="stat-sub">Efficiency rate</div>
+                </div>
+            </section>
+
+            <div class="content-layout">
+                <div class="main-column">
+                    <!-- YEAR PROGRESS -->
+                    <section class="glass-panel progress-panel">
+                        <div class="panel-header">
+                            <h3><span class="dot primary"></span> Year Timeline</h3>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-track">
+                                <div class="progress-fill" id="yearProgressBar"></div>
+                            </div>
+                            <div class="progress-details">
+                                <span id="yearProgressLeft" class="year-label">Year 1</span>
+                                <span id="yearProgressPct" class="pct-label">0% completed</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- WEEKLY BARS -->
+                    <section class="glass-panel week-panel">
+                        <div class="panel-header">
+                            <div class="header-text">
+                                <h3><span class="dot secondary"></span> Weekly Pulse</h3>
+                                <p class="panel-subtitle">Performance over the last 7 days</p>
+                            </div>
+                            <div class="goal-indicator">
+                                <span class="badge">Weekday ≥ 6h</span>
+                                <span class="badge">Weekend ≥ 9h</span>
+                            </div>
+                        </div>
+                        <div class="week-chart" id="weekBars"></div>
+                    </section>
+
+                    <!-- LOG ENTRY FORM -->
+                    <section class="glass-panel entry-panel">
+                        <div class="panel-header">
+                            <h3><span class="dot success"></span> Logging Session</h3>
+                        </div>
+                        <div class="entry-form">
+                            <div class="form-grid">
+                                <div class="input-wrapper">
+                                    <label>Date of Work</label>
+                                    <input type="date" id="entryDate">
+                                </div>
+                                <div class="input-wrapper">
+                                    <label>Duration</label>
+                                    <div class="hours-input-group">
+                                        <input type="number" id="entryHours" min="0" max="24" step="0.5" placeholder="0.0">
+                                        <div class="goal-status" id="goalBadge">Target: 6h</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="input-wrapper">
+                                <label>Log Details</label>
+                                <textarea id="entryNotes" placeholder="What milestones did you hit today? Topics, projects, breakthroughs..."></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button class="btn-submit" onclick="addEntry()">
+                                    <span class="icon">+</span> Commit log entry
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="side-column">
+                    <!-- HISTORY LOG -->
+                    <section class="glass-panel history-panel">
+                        <div class="panel-header">
+                            <div class="header-text">
+                                <h3><span class="dot warning"></span> Archive</h3>
+                                <div class="filter-controls">
+                                    <button class="filter-tag active" onclick="setFilter('all',this)">All</button>
+                                    <button class="filter-tag" onclick="setFilter('met',this)">Success</button>
+                                    <button class="filter-tag" onclick="setFilter('miss',this)">Growth</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="log-scroll-area" id="logList">
+                            <!-- Logs will be injected here -->
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- HEATMAP -->
+            <section class="glass-panel heatmap-panel">
+                <div class="panel-header">
+                    <h3><span class="dot info"></span> Consistency Map</h3>
+                    <div class="heatmap-legend">
+                        <span>Low</span>
+                        <div class="legend-cells">
+                            <div class="cell h0"></div>
+                            <div class="cell h1"></div>
+                            <div class="cell h2"></div>
+                            <div class="cell h3"></div>
+                        </div>
+                        <span>Peak</span>
+                    </div>
+                </div>
+                <div class="heatmap-scroll">
+                    <div class="heatmap-grid" id="heatmap"></div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2024 BTrack. Built for the long game.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

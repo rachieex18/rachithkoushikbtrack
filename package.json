@@ -1,0 +1,21 @@
+{
+  "name": "btrack-4year-tracker",
+  "version": "1.0.0",
+  "description": "A premium 4-year career tracking application with glassmorphism design.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "career",
+    "tracker",
+    "productivity",
+    "glassmorphism"
+  ],
+  "author": "BTrack Team",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
